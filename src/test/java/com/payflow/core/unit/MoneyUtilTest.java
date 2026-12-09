@@ -1,0 +1,1 @@
+package com.payflow.core.unit; import org.junit.jupiter.api.Test; class MoneyUtilTest { @Test void check(){org.junit.jupiter.api.Assertions.assertThrows(ArithmeticException.class,()->com.payflow.core.common.util.MoneyUtil.add(Long.MAX_VALUE,1));}}

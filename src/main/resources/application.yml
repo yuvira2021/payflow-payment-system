@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: payflow-core
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/payflow_core}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+    clean-disabled: true
+
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+payflow:
+  supported-currencies: [INR]
+  lock-timeout-ms: 2000
+
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: payflow
+    audience: payflow-api

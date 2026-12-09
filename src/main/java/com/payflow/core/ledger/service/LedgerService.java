@@ -1,0 +1,2 @@
+package com.payflow.core.ledger.service;
+import java.util.UUID; import com.payflow.core.ledger.repository.*; import com.payflow.core.ledger.domain.*; import org.springframework.stereotype.Service; import org.springframework.transaction.annotation.*; @Service public class LedgerService {private final LedgerRepository repo;public LedgerService(LedgerRepository r){repo=r;} @Transactional(propagation=Propagation.MANDATORY) public void postBalancedTransfer(UUID payment,UUID a,UUID b,long n,String c,LedgerTransactionType type){repo.post(payment,a,b,n,c,type);} }

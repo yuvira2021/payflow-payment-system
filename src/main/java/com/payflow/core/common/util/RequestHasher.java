@@ -1,0 +1,2 @@
+package com.payflow.core.common.util;
+import java.security.*; import java.nio.charset.StandardCharsets; import java.util.HexFormat; public final class RequestHasher { private RequestHasher(){} public static String hash(String canonical){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8)));}catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}} }

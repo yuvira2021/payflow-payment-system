@@ -1,0 +1,15 @@
+cat << 'EOF' >> .gitignore
+
+target/
+.idea/
+*.iml
+.env
+application-local.yml
+.DS_Store
+EOF
+target/
+.idea/
+*.iml
+.env
+application-local.yml
+.DS_Store

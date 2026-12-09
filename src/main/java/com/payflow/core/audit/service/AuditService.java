@@ -1,0 +1,2 @@
+package com.payflow.core.audit.service;
+import java.util.UUID; import com.payflow.core.audit.repository.*; import org.slf4j.MDC; import org.springframework.stereotype.Service; @Service public class AuditService {private final AuditRepository repo;public AuditService(AuditRepository r){repo=r;}public void payment(UUID actor,UUID id,String action){repo.insert(actor,id,action,MDC.get("traceId"),"{}");}}

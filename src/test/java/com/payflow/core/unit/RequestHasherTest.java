@@ -1,0 +1,1 @@
+package com.payflow.core.unit; import org.junit.jupiter.api.Test; class RequestHasherTest { @Test void check(){org.junit.jupiter.api.Assertions.assertEquals(com.payflow.core.common.util.RequestHasher.hash("a"),com.payflow.core.common.util.RequestHasher.hash("a"));}}

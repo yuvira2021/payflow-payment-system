@@ -1,0 +1,2 @@
+package com.payflow.core.account.service;
+import java.util.UUID; import com.payflow.core.payment.service.PaymentService; import com.payflow.core.payment.dto.PaymentResult; import com.payflow.core.account.dto.FundAccountRequest; import org.springframework.stereotype.Service; @Service public class TreasuryService {private final PaymentService payments;public TreasuryService(PaymentService p){payments=p;}public PaymentResult fund(UUID actor,String key,UUID target,FundAccountRequest r){return payments.topup(actor,key,target,r.amountMinor(),r.currency());}}
